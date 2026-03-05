@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Selection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        #characterImage {
+            margin-top: 20px;
+            max-width: 200px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <select id="characterSelect"></select>
+
+    <img id="characterImage" src="" alt="Select a character to see their image">
+
+    <script>
+        // 1. Array containing the five character choices
+        const characters = ['Garfield', 'Odie', 'Nermal', 'Pooky', 'Jon'];
+
+        // 2. Get references to the select box and image elements from the DOM
+        const selectBox = document.getElementById('characterSelect');
+        const imageDisplay = document.getElementById('characterImage');
+
+        // 3. Loop through the array to dynamically fill the selection box
+        characters.forEach(character => {
+            let option = document.createElement('option');
+            option.value = character;       // Set the background value
+            option.textContent = character; // Set the visible text for the user
+            selectBox.appendChild(option);  // Add the option to the dropdown
+        });
+
+        // 4. Set the initial image to the first character in the array (Garfield)
+        imageDisplay.src = `images/${characters[0]}.jpg`;
+
+        // 5. Event listener to change the image whenever a new character is selected
+        selectBox.addEventListener('change', function () {
+            const selectedCharacter = this.value;
+            // Construct the image path dynamically based on the selection
+            imageDisplay.src = `images/${selectedCharacter}.jpg`;
+        });
+    </script>
+
+</body>
+
+</html>
