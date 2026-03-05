@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Selector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        #character-select {
+            margin-bottom: 20px;
+            padding: 5px;
+            font-size: 16px;
+            width: 150px;
+        }
+
+        /* Style the select options slightly to match the image visually */
+        select option {
+            padding: 3px;
+        }
+
+        #character-image {
+            display: none;
+            /* Hidden until an image is selected/set */
+            max-width: 300px;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Selection box set up with size="5" to look like a list box if desired, 
+         or just a standard select. Based on screenshot it looks like a size="5" select box. -->
+    <select id="character-select" size="5"></select>
+
+    <!-- Image element below the selection box -->
+    <img id="character-image" src="" alt="Character Image">
+
+    <script>
+        // 1. Array of the five character choices
+        const characters = ["Garfield", "Odie", "Nermal", "Pooky", "Jon"];
+
+        // 2. Get references to the select box and the image element
+        const selectBox = document.getElementById("character-select");
+        const imageElement = document.getElementById("character-image");
+
+        // 3. Write JavaScript code to fill the selection box
+        characters.forEach(character => {
+            const option = document.createElement("option");
+            option.value = character;
+            option.textContent = character;
+            selectBox.appendChild(option);
+        });
+
+        // 4. Function to change the image display when selection changes
+        function updateImage() {
+            const selectedCharacter = selectBox.value;
+            if (selectedCharacter) {
+                // The images are located in the images/ subfolder... in JPG format
+                imageElement.src = `images/${selectedCharacter}.jpg`;
+                imageElement.alt = `${selectedCharacter} picture`;
+                imageElement.style.display = "block";
+            }
+        }
+
+        // Add event listener for the state change on the select box
+        selectBox.addEventListener("change", updateImage);
+
+        // (Optional) Initialize the default selection to visually match the assignment if it starts with the first selected
+        if (characters.length > 0) {
+            selectBox.selectedIndex = 0;
+            updateImage();
+        }
+    </script>
+
+</body>
+
+</html>
